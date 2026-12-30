@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ inventory_hostname }} - Ansible Lab</title>
+    <style>
+        body {
+            background: #111827;
+            color: #f9fafb;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .card {
+            max-width: 600px;
+            margin: auto;
+            padding: 40px;
+            background: #1f2937;
+            border-radius: 12px;
+        }
+        h1 { color: #34d399; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Ansible Automation Successful!</h1>
+        <h2>Welcome to {{ inventory_hostname }}</h2>
+        <p>Hostname: {{ ansible_hostname }}</p>
+        <p>Operating System: {{ ansible_distribution }} {{ ansible_distribution_version }}</p>
+        <p>Managed using Ansible on RHEL 10.</p>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,16 @@
+---
+- name: Provision all RHEL servers
+  hosts: all
+  become: true
+
+  roles:
+    - common
+    - users
+    - security
+
+- name: Configure web server
+  hosts: webservers
+  become: true
+
+  roles:
+    - webserver

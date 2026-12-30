@@ -1,0 +1,17 @@
+---
+- name: Install common administration packages
+  ansible.builtin.dnf:
+    name:
+      - vim-enhanced
+      - curl
+      - wget
+      - git
+      - bash-completion
+      - chrony
+    state: present
+
+- name: Enable chronyd
+  ansible.builtin.service:
+    name: chronyd
+    enabled: true
+    state: started
