@@ -1,0 +1,33 @@
+
+---
+- name: Configure EX294 repositories
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Configure EX294_BASE repository
+      ansible.builtin.yum_repository:
+        name: EX294_BASE
+        description: EX294 BaseOS repository
+        baseurl: http://ansible.com/rhel/BaseOS
+        gpgcheck: false
+        enabled: true
+
+    - name: Configure EX294_STREAM repository
+      ansible.builtin.yum_repository:
+        name: EX294_STREAM
+        description: EX294 AppStream repository
+        baseurl: http://ansible.com/rhel/AppStream
+        gpgcheck: false
+        enabled: true
+
+    - name: Clean DNF cache
+      ansible.builtin.command:
+        cmd: dnf clean all
+      changed_when: true
+
+    - name: Generate repository cache
+      ansible.builtin.command:
+        cmd: dnf makecache
+      changed_when: true
+
